@@ -30,10 +30,13 @@ tex = re.sub(r'\\cite\{\}', '', tex)
 citations = [*re.findall(r'\\cite\{(.+?)\}', tex),*re.findall(r'\\citeA\{(.+?)\}', tex)]
 
 # Split citations that are separated by comma
+splitted_citations = []
 for citation in citations:
     if ',' in citation:
-        citations.remove(citation)
-        citations.extend(citation.split(','))
+        splitted_citations.extend(citation.split(','))
+    else:
+        splitted_citations.append(citation)
+citations = splitted_citations
 
 # Remove spaces from citations
 citations = [citation.strip() for citation in citations]
